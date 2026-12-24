@@ -87,13 +87,15 @@ def desk_room(calm=0.):
     for i in range(70):
         c=random.choice([(1,.35,.2),(1,.7,.35),(.35,.6,1),(1,.2,.55),(.3,1,.8)]); m=mat('pt%d'%i,(0,0,0,1)); b=m.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value=(*c,1); b.inputs['Emission Strength'].default_value=random.uniform(15,60)
         d=random.uniform(18,60); me=bpy.data.meshes.new('pt'); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=1,radius=d*.0022); bm.to_mesh(me); bm.free(); me.materials.append(m); o=link(bpy.data.objects.new('pt',me)); o.location=(random.uniform(-.7,.7)*d,d,random.uniform(-.13,.16)*d)
+    sk=bpy.data.materials.new('sky'); sk.use_nodes=True; n=sk.node_tree.nodes; l=sk.node_tree.links; n.clear(); ou=n.new('ShaderNodeOutputMaterial'); e=n.new('ShaderNodeEmission'); tc=n.new('ShaderNodeTexCoord'); sp=n.new('ShaderNodeSeparateXYZ'); mr=n.new('ShaderNodeMapRange'); mr.inputs[1].default_value=-12; mr.inputs[2].default_value=32; cr=n.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color=(1,.36,.13,1); cr.color_ramp.elements[1].color=(.10,.20,.55,1); q=cr.color_ramp.elements.new(.45); q.color=(.75,.34,.42,1); l.new(tc.outputs['Object'],sp.inputs[0]); l.new(sp.outputs[2],mr.inputs[0]); l.new(mr.outputs[0],cr.inputs[0]); l.new(cr.outputs[0],e.inputs[0]); l.new(e.outputs[0],ou.inputs[0]); e.inputs[1].default_value=.012; R['sky']=e
+    me=bpy.data.meshes.new('sky'); me.from_pydata([(-120,90,-60),(120,90,-60),(120,90,80),(-120,90,80)],[],[(0,1,2,3)]); me.materials.append(sk); link(bpy.data.objects.new('sky',me))
     # modern laptop
     alu=mat('alu','#8D9199',.32,1,bump=[('noise',900,.03,.0002)]); key=mat('key','#0D0E11',.5)
     L=link(bpy.data.objects.new('lap',None)); L.location=(0,.26,.009); R['lap']=L
     b=rslab('lbase',.325,.225,.014,.014,alu); b.parent=L
     for r in range(5):
         for c in range(14):
-            k=box('k',(.0185,.0165,.003),(-.1415+c*.0218,.074-r*.0195,.0078),key,.0012); k.parent=L
+            k=box('key',(.0185,.0165,.003),(-.1415+c*.0218,.074-r*.0195,.0078),key,.0012); k.parent=L
     tp=rslab('tp',.12,.07,.0006,.006,mat('tp','#7C8088',.25,1)); tp.location=(0,-.07,.0073); tp.parent=L
     H=link(bpy.data.objects.new('hinge',None)); H.parent=L; H.location=(0,.112,.006); H.rotation_euler.x=math.radians(-19)
     ld=rslab('llid',.325,.215,.006,.012,alu); ld.parent=H; ld.location=(0,.003,.109); ld.rotation_euler.x=math.radians(90)
