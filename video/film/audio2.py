@@ -40,10 +40,10 @@ for b in range(8):
     if b>=3: add(syn,chord([r_+24,r_+31,r_+34 if r_==35 else r_+35],.32,2600+500*b,700),t0,.16); add(syn,chord([r_+24,r_+31,r_+36],.22,2600+500*b,600),t0+1.0,.12)
 for i in range(32): add(dr,clap(),11.2+1.6*(i/32),.03+.17*(i/32)**1.5)                             # snare build
 t=T(3.4); add(syn,np.stack([np.sin(2*np.pi*np.cumsum(180*(2200/180)**(t/3.4)*(1+.002*c))/R) for c in (-1,1)],1)*((t/3.4)**2.2)[:,None],9.4,.10); put(whoosh(3.2),9.5,.9); put(whoosh(1.2),4.8,.4)
-for h in (0,.0,3.2,4.8,6.0,9.2): put(boom(1.5,42),h,.22,rev=.4)
-for t0 in (.0,8.4): x=T(.36); put(np.sign(np.sin(2*np.pi*158*x))*.45*env(len(x),.01,.03),t0+.05,.12,.2,.15)
-for i in range(20): put(click(1700+rng.random()*900),1.2+i*.041+rng.random()*.012,.11,rng.random()*.6-.3,.15); put(click(1700+rng.random()*900),7.6+i*.04,.09,.1,.15)
-for i in range(12): put(whoosh(.35,False),6.05+i*.11,.16)                                          # paper storm
+for h in (0,.0,3.6,5.2,6.8,8.8): put(boom(1.5,42),h,.22,rev=.4)
+for t0 in (.0,.8): x=T(.36); put(np.sign(np.sin(2*np.pi*158*x))*.45*env(len(x),.01,.03),t0+.05,.12,.2,.15)
+for i in range(20): put(click(1700+rng.random()*900),1.6+i*.041+rng.random()*.012,.11,rng.random()*.6-.3,.15); put(click(1700+rng.random()*900),5.3+i*.06,.08,.1,.15)
+for i in range(12): put(whoosh(.35,False),6.85+i*.13,.16)                                          # paper storm
 # ---------- the stop 12.8-14.4 s: only a heart
 put(boom(3.2,30),12.8,.75,rev=1.0); put(beat(),13.05,1.0,rev=.7); put(beat(),13.62,1.15,rev=.7); put(whoosh(.75),13.68,1.0); put(swell(.8,(61.7,123.5,246.9,370)),13.6,.35)
 # ---------- the drop 14.4-35.2 s
