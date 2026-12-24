@@ -20,8 +20,20 @@ def note(p,l1,l2):
     paper('tmp.png','Stats',['P(A|B) = P(B|A)P(A) / P(B)','E[X] = sum x p(x)','var = E[X^2] - E[X]^2','past paper 2024 Q3','matrix rank?? ask sir'],3); im=Image.open(T+'tmp.png'); d=ImageDraw.Draw(im); f=F('caveat600',285 if l2 else 430); d.text((490,480 if l2 else 600),l1,font=f,fill=(206,16,20),anchor='mm',stroke_width=7,stroke_fill=(206,16,20))
     if l2: d.text((480,745),l2,font=f,fill=(206,16,20),anchor='mm',stroke_width=7,stroke_fill=(206,16,20)); d.line((170,930,840,900),fill=(206,16,20),width=16)
     im.save(T+p)
+def note_write():
+    paper('tmp.png','Stats',['P(A|B) = P(B|A)P(A) / P(B)','E[X] = sum x p(x)','var = E[X^2] - E[X]^2','past paper 2024 Q3','matrix rank?? ask sir'],3); im=Image.open(T+'tmp.png').convert('RGB'); d=ImageDraw.Draw(im); d.rectangle((0,352,1000,923),fill=(240,236,226)); [d.line((0,y,1000,y),fill=(205,216,230),width=2) for y in range(190,1414,52) if 352<y<923]; d.line((120,340,120,915),fill=(226,140,140),width=3)
+    f=F('caveat600',250); lay=[]
+    for tx,y in (('MORE',500),('NOTES',735)): m=Image.new('L',im.size,0); ImageDraw.Draw(m).text((540,y),tx,font=f,fill=255,anchor='mm',stroke_width=7,stroke_fill=255); lay.append((m,m.getbbox()))
+    red=Image.new('RGB',im.size,(206,16,20))
+    for i in range(31):
+        o=im.copy()
+        for j,(m,bb) in enumerate(lay):
+            u=min(1,max(0,(i-j*14)/13)); x=int(bb[0]+(bb[2]-bb[0])*u); w=Image.new('L',im.size,0)
+            if u>0: w.paste(m.crop((0,0,x,1414)),(0,0)); o.paste(red,(0,0),w)
+        if i>=28: ImageDraw.Draw(o).line((230,890,230+620*(i-27)/3,872),fill=(206,16,20),width=15)
+        o.save(T+f'nm_{i:02d}.png')
 def letter(ch):
-    im=Image.new('RGB',(700,990),(240,236,226)); d=ImageDraw.Draw(im); [d.line((0,y,700,y),fill=(196,208,226),width=2) for y in range(60,990,48)]; d.text((350,495),ch,font=F('outfit600',820),fill=(200,18,22),anchor='mm'); im.save(T+f'let_{ch}.png')
+    im=Image.new('RGB',(700,990),(252,206,62)); d=ImageDraw.Draw(im); [d.line((0,y,700,y),fill=(226,176,44),width=2) for y in range(60,990,48)]; d.text((350,495),ch,font=F('outfit600',820),fill=(176,8,14),anchor='mm'); im.save(T+f'let_{ch}.png')
 def hello(p):
     im=Image.new('RGB',(720,428)); d=ImageDraw.Draw(im); d.text((360,205),'hello.',font=F('outfit500',210),fill=(205,238,255),anchor='mm'); glow(im,8,.5).save(T+p)
 def laptop(p,a='EXAM IN',b='05:13'):
@@ -77,7 +89,7 @@ def city(p,seed):
     im.save(T+p)
 if __name__=='__main__':
     L1=['T(n) = 2T(n/2) + O(n)','O(n log n)  merge sort ??','insert(root, key)','balance factor = hL - hR','if (node == NULL) return','rotate left, then right','proof by induction...','revise ch. 7, 8, 9, 11']; L2=['P(A|B) = P(B|A)P(A) / P(B)','E[X] = sum x p(x)','var = E[X^2] - E[X]^2','f\'(x) = lim h->0 ...','integral e^x dx = e^x + c','matrix rank?? ask sir','past paper 2024 Q3','past paper 2025 Q1']
-    paper('p1.png','DS final!!',L1,1); paper('p2.png','Stats - weak areas',L2,2); laptop('laptop.png'); laptop('lap_less.png','LESS TIME'); laptop('lap_cant.png','STOP?',"CAN'T"); note('note_more.png','MORE','NOTES'); note('note_slow.png','SLOW',None); [letter(c) for c in 'PILESU']; hello('hello.png'); phone_alert('alert.png'); phone_score('score99.png',99,1); band('band112.png',112); band('band98.png',98,hot=.2)
+    paper('p1.png','DS final!!',L1,1); paper('p2.png','Stats - weak areas',L2,2); laptop('laptop.png'); laptop('lap_less.png','LESS TIME'); laptop('lap_cant.png','STOP?',"CAN'T"); note('note_more.png','MORE','NOTES'); note('note_slow.png','SLOW',None); [letter(c) for c in 'PILESU']; hello('hello.png'); note_write(); phone_alert('alert.png'); phone_score('score99.png',99,1); band('band112.png',112); band('band98.png',98,hot=.2)
     for i in range(4): city(f'city{i}.png',i)
     ims=[Image.open(T+f).convert('RGB').resize((int(500*Image.open(T+f).width/Image.open(T+f).height),500)) for f in ('p1.png','p2.png','laptop.png','alert.png','score99.png','band112.png')]
     o=Image.new('RGB',(sum(i.width for i in ims),500)); x=0
