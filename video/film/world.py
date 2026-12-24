@@ -195,6 +195,7 @@ def student():
     for v in bm.verts:
         lim=abs(v.co.x)>.21; v.co+=v.normal*((.016 if lim else .030)+.012*noise.noise(v.co*9)+.006*noise.noise(v.co*22))
     bm.to_mesh(w.data); bm.free(); w.data.materials.clear(); hm=hoodie_mat(); w.data.materials.append(hm)
+    bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm,geom=[v for v in bm.verts if .86<v.co.z<1.43 and not (abs(v.co.x)>.30 and v.co.z<.935)],context='VERTS'); bm.to_mesh(o.data); bm.free()      # no skin under the hoodie, so none can poke through
     for ob in (o,w):
         for p in ob.data.polygons: p.use_smooth=True
         s=ob.modifiers.new('s','SUBSURF'); s.levels=0; s.render_levels=1 if ob is o else 2
