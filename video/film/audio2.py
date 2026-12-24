@@ -91,4 +91,4 @@ F=fx[:N]+conv(wet[:N])*.55; low=np.abs(flt(F.mean(1),'low',140)); e=np.convolve(
 o=(E_*.62+mus*1.15)*duck+F*.58; o[-int(1.2*R):]*=np.linspace(1,0,int(1.2*R))[:,None]; o=np.tanh(o*1.25)
 r=lambda a,b,x: round(20*np.log10(np.sqrt((x[int(a*R):int(b*R)]**2).mean())+1e-9),1)
 print('sec total electronic calm fx'); [print(a,r(a,b,o),r(a,b,E_*.62),r(a,b,mus),r(a,b,F*.58)) for a,b in ((0,4),(4,8),(8,12),(12,17.6),(17.6,20.8),(20.8,27),(27,34),(34,40),(41,45),(45,49),(49,53),(53.4,59))]
-o.astype(np.float32).tofile(S+'/mix.f32'); subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(R),'-ac','2','-i',S+'/mix.f32','-af','loudnorm=I=-14:TP=-1.2:LRA=14','-ar',str(R),S+'/mix2.wav'],check=True)
+o.astype(np.float32).tofile(S+'/mix.f32'); subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(R),'-ac','2','-i',S+'/mix.f32','-af','loudnorm=I=-14:TP=-1.2:LRA=14,aresample=192000,alimiter=limit=0.76:attack=3:release=60:level=disabled','-ar',str(R),S+'/mix2.wav'],check=True)
