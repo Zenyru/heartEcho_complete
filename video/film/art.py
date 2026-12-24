@@ -17,8 +17,8 @@ def paper(p,title,lines,seed,ink=(28,42,120)):
         y+=52
     d.ellipse((560,600,930,790),outline=(210,30,30),width=8); im.save(T+p)
 def note(p,l1,l2):
-    paper('tmp.png','Stats',['P(A|B) = P(B|A)P(A) / P(B)','E[X] = sum x p(x)','var = E[X^2] - E[X]^2','past paper 2024 Q3','matrix rank?? ask sir'],3); im=Image.open(T+'tmp.png'); d=ImageDraw.Draw(im); f=F('caveat600',330 if l2 else 480); d.text((500,470 if l2 else 600),l1,font=f,fill=(206,16,20),anchor='mm',stroke_width=7,stroke_fill=(206,16,20))
-    if l2: d.text((500,760),l2,font=f,fill=(206,16,20),anchor='mm',stroke_width=7,stroke_fill=(206,16,20)); d.line((170,930,840,900),fill=(206,16,20),width=16)
+    paper('tmp.png','Stats',['P(A|B) = P(B|A)P(A) / P(B)','E[X] = sum x p(x)','var = E[X^2] - E[X]^2','past paper 2024 Q3','matrix rank?? ask sir'],3); im=Image.open(T+'tmp.png'); d=ImageDraw.Draw(im); f=F('caveat600',285 if l2 else 430); d.text((490,480 if l2 else 600),l1,font=f,fill=(206,16,20),anchor='mm',stroke_width=7,stroke_fill=(206,16,20))
+    if l2: d.text((480,745),l2,font=f,fill=(206,16,20),anchor='mm',stroke_width=7,stroke_fill=(206,16,20)); d.line((170,930,840,900),fill=(206,16,20),width=16)
     im.save(T+p)
 def letter(ch):
     im=Image.new('RGB',(700,990),(240,236,226)); d=ImageDraw.Draw(im); [d.line((0,y,700,y),fill=(196,208,226),width=2) for y in range(60,990,48)]; d.text((350,495),ch,font=F('outfit600',820),fill=(200,18,22),anchor='mm'); im.save(T+f'let_{ch}.png')

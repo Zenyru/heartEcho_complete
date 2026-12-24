@@ -84,7 +84,7 @@ def side(tx='NO SLEEP',t0=0):
 def storm():
     R=desk_room(); fill(); lamp_light(2.2); rig,pose=student(); area((0,-.2,2.2),(0,0,0),1.0,5.5,(.6,.7,1)); red=area((-1.2,-.6,1.5),(0,0,0),.6,0,(1,.08,.06)); src=[o for o in bpy.data.objects if o.name.startswith('paper')]; fl=[]; random.seed(8)
     for i in range(22): o=src[i%len(src)].copy(); link(o); fl.append((o,random.uniform(-.75,.75),random.uniform(-.30,.45),random.uniform(0,1.),random.uniform(0,6.28),random.uniform(-2,2))); MB.append(o)
-    for i,(ch,x) in enumerate(zip('PILESUP',(-.66,-.48,-.30,-.12,.06,.30,.48))): o=src[0].copy(); o.data=o.data.copy(); o.active_material=o.active_material.copy() if 0 else o.active_material; m=src[0].active_material.copy(); o.data.materials.clear(); o.data.materials.append(m); link(o); swap(o,f'let_{ch}.png'); fl.append((o,x-.08,.27+.012*math.sin(i*2.4),.50+i*.075,random.uniform(0,6.28),0.)); MB.append(o)
+    for i,(ch,x) in enumerate(zip('PILESUP',(-.66,-.48,-.30,-.12,.06,.30,.48))): o=src[0].copy(); o.data=o.data.copy(); o.active_material=o.active_material.copy() if 0 else o.active_material; m=src[0].active_material.copy(); o.data.materials.clear(); o.data.materials.append(m); link(o); swap(o,f'let_{ch}.png'); fl.append((o,x-.08,.27+.012*math.sin(i*2.4),.22+i*.06,random.uniform(0,6.28),0.)); MB.append(o)
     def up(t):
         pose(.1+.05*math.sin(t*9)); red.data.energy=22*math.exp(-((t%.4)/.13))*min(1,t); k=t/2.0
         for i,(o,x,y,d,a,w) in enumerate(fl): u=min(1,max(0,(t-d*1.05)/.70)); z=1.45*(1-u)+.004+i*.0011; q=1-u; o.location=(x+.12*math.sin(5*u+a)*q,y+.10*math.cos(4*u+a)*q,z); o.rotation_euler=(1.1*math.sin(6*u+a)*q,1.0*math.cos(5*u+a)*q,(a+w*u) if i<22 else .06*math.sin(i*5)+a*q)
