@@ -188,7 +188,8 @@ def orbw():
     return up
 def dawn():
     R=desk_room(); fill(); lamp_light(8); rig,pose=student(); area((.3,1.6,.8),(0,-.3,.3),1.6,60,(1,.52,.26)); area((-.6,-1.4,1.3),(0,-.3,.3),1.2,8,(1,.66,.45)); R['sky'].inputs[1].default_value=1.5; lm(R).default_value=.3; N_=neon('Pressure,\nmeet calm.',-.12,.58,.15,(1,.42,.16),4); N_[0].data.font=bpy.data.fonts.load(A+'font/outfit400.ttf')
-    def up(t): v=ss((t-.25)/.5); est(N_[0],4*v); N_[1].data.energy=2*v; pose(1,.5+.5*math.sin(t*1.6)); k=ss(t/2.2); cam((mix(.95,.72,k),mix(-1.15,-1.25,k),mix(.42,.50,k)),(mix(.0,.0,k),.0,.30),36,3.2,(-.1,.45,.5))
+    rz=rig.location.z; LIFT=.035
+    def up(t): v=ss((t-.25)/.5); est(N_[0],4*v); N_[1].data.energy=2*v; pose(1,.5+.5*math.sin(t*1.6)); rig.location.z=rz+LIFT; k=ss(t/2.2); cam((mix(.95,.72,k),mix(-1.15,-1.25,k),mix(.42,.50,k)),(mix(.0,.0,k),.0,.30),36,3.2,(-.1,.45,.5)); pan(0,-.10)
     return up
 def score2():
     f=S1.score(); 
