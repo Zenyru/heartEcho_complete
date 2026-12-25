@@ -18,7 +18,7 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=$HOME/bin sh
           export PATH=$HOME/bin:$PATH ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS=https://espressif.github.io/arduino-esp32/package_esp32_index.json
           arduino-cli core update-index
-          arduino-cli core install esp32:esp32
+          arduino-cli core install esp32:esp32@3.3.0
           arduino-cli lib install "Adafruit SSD1306" "DHT sensor library"
           arduino-cli compile --warnings default -b esp32:esp32:XIAO_ESP32C3:PartitionScheme=huge_app heartEcho_esp32
   phone:

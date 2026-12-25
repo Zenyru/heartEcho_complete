@@ -20,7 +20,8 @@
 // BEFORE YOU UPLOAD (Arduino IDE)
 //     1. File > Preferences > Additional boards manager URLs, paste:
 //        https://espressif.github.io/arduino-esp32/package_esp32_index.json
-//     2. Tools > Board > Boards Manager > install "esp32" by Espressif Systems (version 3 or newer)
+//     2. Tools > Board > Boards Manager > find "esp32" by Espressif Systems, choose
+//        version 3.3.0, install. (Not version 4: its Bluetooth library is different)
 //     3. Tools > Board > esp32 > XIAO_ESP32C3
 //     4. Tools > Partition Scheme > "Huge APP" (Bluetooth needs the space)
 //     5. Library Manager: install "Adafruit SSD1306" (say yes to "install all")
