@@ -70,11 +70,9 @@ const inSession = () => engine.state.phase === "baseline" || engine.state.phase 
 // ---------- what happens when ----------
 engine.on("signalLost", () => {
   pop({ kind: "warn", title: "Signal lost", stays: true });
-  if (inSession()) speak("lost");
 });
 engine.on("signalBack", () => {
   pop({ kind: "good", title: "Connected" }, 2400);
-  if (inSession()) speak("back");
 });
 engine.on("stress", () => {
   if (settings.value.haptics) void Haptics.notification({ type: NotificationType.Warning }).catch(() => {});

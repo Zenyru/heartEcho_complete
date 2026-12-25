@@ -1,0 +1,36 @@
+# Checks that the band's code and the phone app really build. The Android app can be downloaded from the run's page.
+name: Phone app and band
+on:
+  push:
+    paths: ["mobile/**", "heartEcho_esp32/**", "src/lib/**", "public/music/**", ".github/workflows/phone-and-band.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  band:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: heartEcho_esp32/test/run.sh
+      - name: Compile for the XIAO ESP32C3
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=$HOME/bin sh
+          export PATH=$HOME/bin:$PATH ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS=https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+          arduino-cli lib install "Adafruit SSD1306" "DHT sensor library"
+          arduino-cli compile --warnings default -b esp32:esp32:XIAO_ESP32C3:PartitionScheme=huge_app heartEcho_esp32
+  phone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci && npm test && npm run build && npx cap sync android
+        working-directory: mobile
+      - run: ./gradlew --no-daemon assembleDebug
+        working-directory: mobile/android
+      - uses: actions/upload-artifact@v4
+        with: { name: HeartEcho-test-app, path: mobile/android/app/build/outputs/apk/debug/app-debug.apk }

@@ -116,10 +116,10 @@ export function stopMusic() {
 export type Line =
   | "in" | "hold" | "out" //                                     the breath itself
   | "nose" | "topup" | "sigh" | "blow" | "hum" | "whoosh" //     special breaths
-  | "measure" | "begin" | "change" | "stress" | "extra" | "almost" | "done" | "lost" | "back"; // the guide
+  | "measure" | "begin" | "change" | "stress" | "extra" | "almost" | "done"; // the guide
 
 const STAND_IN: Partial<Record<Line, Line>> = { nose: "in", sigh: "out", blow: "out", hum: "out", whoosh: "out" };
-const GUIDE = new Set<Line>(["measure", "begin", "change", "stress", "extra", "almost", "done", "lost", "back"]);
+const GUIDE = new Set<Line>(["measure", "begin", "change", "stress", "extra", "almost", "done"]);
 
 const voiceFiles = import.meta.glob("../../assets/voice/*.mp3", { query: "?url", import: "default", eager: true }) as Record<string, string>;
 const voiceUrl = (line: Line) => Object.entries(voiceFiles).find(([path]) => path.endsWith(`/${line}.mp3`))?.[1];

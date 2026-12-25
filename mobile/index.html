@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050309" />
+    <meta name="description" content="Breathe with your heart. The HeartEcho band's phone app." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="HeartEcho" />
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>HeartEcho</title>
+    <style>
+      html, body { margin: 0; background: #050309; }
+      #intro { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; background: #050309; transition: opacity .7s, visibility .7s; }
+      #intro img { width: 96px; animation: lub 1s ease-in-out infinite; }
+      #intro.gone { opacity: 0; visibility: hidden; }
+      @keyframes lub { 0%, 60%, 100% { transform: scale(1) } 15% { transform: scale(1.09) } 30% { transform: scale(1.02) } 42% { transform: scale(1.05) } }
+    </style>
+  </head>
+  <body>
+    <div id="intro"><img src="./logo.svg" alt="HeartEcho" /></div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

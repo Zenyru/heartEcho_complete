@@ -129,6 +129,7 @@ export class Engine {
   // the pulse is gone (band off, out of range, or silent)
   private lose() {
     this.recentGsr = [];
+    this.wave = [];
     const hadPulse = this.state.signal === "good";
     this.set({ bpm: null, signal: "lost" });
     if (!this.lastToldLost && (hadPulse || this.state.link !== "on" || this.state.phase !== "idle")) {

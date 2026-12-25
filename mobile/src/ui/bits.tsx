@@ -55,7 +55,7 @@ export function Page({ title, children, onBack }: { title: string; children: Rea
 export function Sheet({ children, onClose, label }: { children: ReactNode; onClose: () => void; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const from = useRef<number | null>(null);
-  useEffect(() => ref.current?.focus(), []);
+  useEffect(() => ref.current?.focus({ preventScroll: true }), []);
   return (
     <div className="sheet-back" onClick={onClose}>
       <div
