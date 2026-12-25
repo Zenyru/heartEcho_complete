@@ -65,6 +65,23 @@ def human(objs,bake=False):
     C.view_layer.update()
     return b.objects
 
+def tidy(r):
+    """the pen set arrives as a floating row: stand the pens in the cup, lay the eraser and the old pencil on the desk"""
+    from mathutils import Matrix as X, Vector as V
+    C.view_layer.update(); z0=-.0737; cup=V((.0968,0,z0))
+    put={'pen_blue':(20,15,1),'pen_red':(95,13,-1),'pen_fancy':(165,17,1),'pencil_new_a':(235,14,-1),'pencil_new_b':(310,18,-1),'pencil_used':(350,16,-1)}
+    for k,o in r.items():
+        if o.type!='MESH' or 'pencilcup' in k: continue
+        P=[o.matrix_world@v.co for v in o.data.vertices]; lo=V([min(p[i] for p in P) for i in range(3)]); hi=V([max(p[i] for p in P) for i in range(3)]); mid=(lo+hi)/2; h=(hi.x-lo.x)/2
+        n=k.replace('stationery_supplies_','')
+        if n in put:
+            a,t,s=put[n]; a=math.radians(a)
+            M=X.Translation(cup)@X.Rotation(a,4,'Z')@X.Translation((-.019,.007,.008))@X.Rotation(math.radians(t),4,'Y')@X.Translation((0,0,h))@X.Rotation(math.radians(-90*s),4,'Y')@X.Translation(-mid)
+        else:
+            q=(-.0,.078,.7) if 'eraser' in n else (-.06,.02,.25)
+            M=X.Translation((q[0],q[1],z0+(hi.z-lo.z)/2))@X.Rotation(q[2],4,'Z')@X.Translation(-mid)
+        o.matrix_world=M@o.matrix_world
+
 def desk_room(calm=0.):
     """desk top is z=0; student sits at -y looking to +y; the window is at +y"""
     R={}
@@ -113,7 +130,7 @@ def desk_room(calm=0.):
             if k:
                 hs=nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Hue'].default_value=(.5+i*.17)%1; hs.inputs['Saturation'].default_value=.55; hs.inputs['Value'].default_value=.6; src=k[0].from_socket; nt.links.new(src,hs.inputs['Color']); nt.links.new(hs.outputs[0],bs.inputs['Base Color'])
     e,r=prop('potted_plant_04'); e.location=(-.40,.40,0); e.scale=(.8,)*3
-    e,r=prop('stationery_supplies'); e.location=(.44,.28,.0745); e.rotation_euler.z=.5
+    e,r=prop('stationery_supplies'); tidy(r); e.location=(.44,.28,.0745); e.rotation_euler.z=.5
     for i,(x,y,a,t) in enumerate(((-.36,.06,.22,'p1.png'),(-.27,-.07,-.12,'p2.png'),(.34,-.02,-.3,'p1.png'),(.42,.08,.14,'p2.png'),(-.52,.12,.5,'p2.png'))):
         me=bpy.data.meshes.new('paper'); N=12; vs=[((u/N-.5)*.21,(v/N-.5)*.297,.0012+i*.0009+.004*max(0,(u/N-.75))**2*30+.0012*math.sin(v*.9+i)*(u/N)) for v in range(N+1) for u in range(N+1)]
         me.from_pydata(vs,[],[(v*(N+1)+u,v*(N+1)+u+1,(v+1)*(N+1)+u+1,(v+1)*(N+1)+u) for v in range(N) for u in range(N)]); uv=me.uv_layers.new()
