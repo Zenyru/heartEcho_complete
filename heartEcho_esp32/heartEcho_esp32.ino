@@ -409,7 +409,9 @@ void setup() {
   server->setCallbacks(new PhoneEvents());
   BLEService *service = server->createService(SERVICE_ID);
   stream = service->createCharacteristic(STREAM_ID, BLECharacteristic::PROPERTY_NOTIFY);
-  stream->addDescriptor(new BLE2902());                   // lets the phone switch the stream on
+#ifndef CONFIG_NIMBLE_ENABLED
+  stream->addDescriptor(new BLE2902());                   // lets the phone switch the stream on (newer versions do it by themselves)
+#endif
   service->start();
   BLEAdvertising *advertising = BLEDevice::getAdvertising();
   advertising->addServiceUUID(SERVICE_ID);                // this is how the app finds the band
