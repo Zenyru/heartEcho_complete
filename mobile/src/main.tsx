@@ -12,4 +12,4 @@ createRoot(document.getElementById("app")!).render(<App />);
 requestAnimationFrame(() => setTimeout(() => document.getElementById("intro")?.classList.add("gone"), 900));
 
 // in a browser: keep a copy, so the app also opens without internet
-if (import.meta.env.PROD && !Capacitor.isNativePlatform() && "serviceWorker" in navigator) void navigator.serviceWorker.register("./sw.js").catch(() => {});
+if (import.meta.env.PROD && window.self === window.top && !Capacitor.isNativePlatform() && "serviceWorker" in navigator) void navigator.serviceWorker.register("./sw.js").catch(() => {});

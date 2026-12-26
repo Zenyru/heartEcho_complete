@@ -13,7 +13,8 @@ if (typeof window !== "undefined")
   });
 
 export const onApple = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.userAgent.includes("Mac") && navigator.maxTouchPoints > 1);
-const isInstalled = () => Capacitor.isNativePlatform() || matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
+// (shown inside another page, like a Claude link, there is nothing to install)
+const isInstalled = () => window.self !== window.top || Capacitor.isNativePlatform() || matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
 
 export function GetApp() {
   const [installed, setInstalled] = useState(isInstalled);
