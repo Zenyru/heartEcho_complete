@@ -3,7 +3,7 @@
 One app, two ways to open it:
 
 - **Android:** a normal app file (`.apk`). It finds the band by itself over Bluetooth. No PC, cable or internet needed.
-- **iPhone:** the same app as a web page, opened in the free **Bluefy** browser. (Apple doesn't let Safari use Bluetooth. In Safari only the demo works.)
+- **iPhone:** the same app as a web page, opened in the free **Bluefy** browser. (Apple doesn't let Safari use Bluetooth.) In Safari, **Share > Add to Home Screen** makes it open full screen like an app, also without internet, but only the demo works there.
 
 The band's code is in [`../heartEcho_esp32`](../heartEcho_esp32/heartEcho_esp32.ino). The steps to upload it are at the top of that file.
 

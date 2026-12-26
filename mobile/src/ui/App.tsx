@@ -10,6 +10,7 @@ import type { BandProblem } from "../io/band";
 import { BreathWords, Stage } from "./Stage";
 import { History, Live, Settings } from "./Pages";
 import { Report } from "./Report";
+import { GetApp, onApple } from "./GetApp";
 import { Icon, Logo, Sheet, useBox, useEngine } from "./bits";
 
 type Tab = "home" | "history" | "settings";
@@ -111,6 +112,7 @@ function HomeTop() {
     <header className="top">
       <Logo />
       <span className="wordmark">Heart<b>Echo</b></span>
+      {source === "none" && <GetApp />}
       {source !== "none" && link !== "connecting" && (
         <button className={"chip " + (source === "demo" ? "amber" : link === "on" ? "green" : "amber")} onClick={disconnect} aria-label={source === "demo" ? "Demo mode. Tap to stop" : "Band. Tap to disconnect"}>
           <i />{source === "demo" ? "Demo mode" : link === "on" ? "Band" : "Reconnecting"}
@@ -226,7 +228,7 @@ function Popup() {
 }
 
 const HELP: Record<BandProblem, [string, string]> = {
-  unsupported: ["This browser has no Bluetooth", "On an iPhone, open this page in the free Bluefy app. On Android, use the HeartEcho app or Chrome."],
+  unsupported: ["No Bluetooth here", "To use your band, open this page in Chrome, or use the HeartEcho Android app."],
   off: ["Bluetooth is off", "Switch it on, then try again."],
   denied: ["Bluetooth isn't allowed yet", "Allow “Nearby devices” for HeartEcho in your phone's settings, then try again."],
   notFound: ["Can't find your band", "Switch it on and hold it close. If another phone is using it, disconnect that one first."],
@@ -236,7 +238,8 @@ const HELP: Record<BandProblem, [string, string]> = {
 function Problem() {
   const p = useBox(problem);
   if (!p) return null;
-  const [title, text] = HELP[p];
+  const [title, general] = HELP[p];
+  const text = p === "unsupported" && onApple() ? "On iPhone, the band only works in the free Bluefy app. Open this same link there. The demo works right here." : general;
   const close = () => problem.set(null);
   return (
     <Sheet onClose={close} label={title}>

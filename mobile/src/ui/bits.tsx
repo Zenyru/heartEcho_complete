@@ -20,6 +20,8 @@ const PATHS = {
   bolt: <path d="M13 3L5.5 13.500H12L11 21l7.5-10.500H12z" />,
   check: <path d="M5 12.500l4.5 4.500L19 7.5" />,
   link: <path d="M7 7l10 10-5 4V3l5 4L7 17" />,
+  add: <path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14" />,
+  share: <path d="M12 15V3.5M8 7l4-3.5L16 7M8.5 10.5H6v10h12v-10h-2.5" />,
   chevron: <path d="M9 5l7 7-7 7" />,
   buzz: <><rect x="8" y="5" width="8" height="14" rx="2" /><path d="M4.5 9v6M19.5 9v6" /></>,
   trash: <path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" />,

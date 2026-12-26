@@ -70,7 +70,7 @@ export function Settings() {
     <Page title="Settings">
       <h2 className="group">Session</h2>
       <div className="rows">
-        <Row icon="timer" name="Breathing time">
+        <Row icon="timer" name="Length">
           <div className="pick" role="radiogroup" aria-label="Breathing time">
             {([1, 3, 5] as const).map((m) => (
               <button key={m} role="radio" aria-checked={s.minutes === m} onClick={() => change({ minutes: m })}>{m} min</button>

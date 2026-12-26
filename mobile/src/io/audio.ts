@@ -9,6 +9,9 @@ let ctx: AudioContext | null = null;
 
 // Phones only allow sound that starts from a tap, so every main button calls this first
 export function unlockSound() {
+  // iPhone: play like a music app, so the silent switch doesn't mute the guide
+  const session = (navigator as { audioSession?: { type: string } }).audioSession;
+  if (session) session.type = "playback";
   ctx ??= new AudioContext();
   if (ctx.state !== "running") void ctx.resume();
 }
